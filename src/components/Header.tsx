@@ -22,7 +22,7 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/85 shadow-[0_1px_0_rgba(15,23,42,0.08)] backdrop-blur">
+    <header className="print:hidden sticky top-0 z-40 bg-white/85 shadow-[0_1px_0_rgba(15,23,42,0.08)] backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">

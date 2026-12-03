@@ -15,5 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...insights.map((a) => ({ url: absoluteUrl(`/insights/${a.slug}`), lastModified: a.updated ?? a.date, priority: 0.7 })),
     ...topics.map((t) => ({ url: absoluteUrl(`/insights/topic/${topicSlug(t)}`), priority: 0.4 })),
     { url: absoluteUrl("/work-with-me"), priority: 0.7 },
+    { url: absoluteUrl("/cv"), priority: 0.6 },
   ];
 }

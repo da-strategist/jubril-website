@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 const proof = [
   {
     label: "Trained in health records",
-    text: "Registered HIM professional since 2015. Clinical coding with ICD-10/11, ICD-10-PCS and CPT.",
+    text: "Registered Health Information Manager (RHIM) since 2015. Clinical coding with ICD-10/11, ICD-10-PCS and CPT.",
   },
   {
     label: "Built for hospitals before",

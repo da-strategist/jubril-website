@@ -22,7 +22,7 @@ export const site = {
   github: "https://github.com/da-strategist",
   portrait: "/images/jubril-olalekan.jpg",
   // Set to a path under /public (e.g. "/cv/jubril-olalekan-cv.pdf") once the CV is approved for the web.
-  cvPath: null as string | null,
+  cvPath: "/cv/jubril-olalekan-cv.pdf" as string | null,
 } as const;
 
 export const nav = [

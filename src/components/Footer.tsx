@@ -6,7 +6,7 @@ const YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="border-t border-gray-200 bg-white">
+    <footer className="print:hidden border-t border-gray-200 bg-white">
       <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-gray-500">
           © {YEAR} {site.name} · {site.location}

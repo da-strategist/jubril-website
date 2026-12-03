@@ -28,6 +28,11 @@ html {
   scroll-behavior: smooth;
 }
 
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-gray-900);
@@ -193,5 +198,22 @@ body {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+/* Printed CV: white page, tighter rhythm so it fits on two A4 pages. */
+@media print {
+  body {
+    background: #fff;
+  }
+  .cv-sheet {
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  .cv-sheet section {
+    margin-top: 0.9rem;
+  }
+  .cv-sheet h1 {
+    font-size: 1.6rem;
   }
 }

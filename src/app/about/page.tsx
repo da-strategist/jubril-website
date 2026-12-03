@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd, breadcrumbLd, personLd } from "@/lib/jsonld";
@@ -102,7 +103,7 @@ const record = [
   { label: "Clinical training", text: "UCH Ibadan (2010–15) · LASUTH (2011) · IICT placement (2012–13) · UITH (2014)" },
   {
     label: "Education",
-    text: "Health Information Management, UCH Ibadan (2015) · ALX Data Science, 13-month programme with ExploreAI Academy (2024)",
+    text: "HND, Health Information Management, University College Hospital, Ibadan (2010–2015) · ALX Data Science, 13-month programme with ExploreAI Academy (2024)",
   },
   {
     label: "Credentials",
@@ -215,6 +216,39 @@ export default function AboutPage() {
                 during product pilots, gathered requirements, and watched ideas get tested against real users. It taught
                 me how to validate a problem before building for it, and it made me want to build something of my own.
               </p>
+            </div>
+            <figure className="flex flex-col gap-3">
+              <Image
+                src="/images/tribe-fellowship-dashboard.png"
+                alt="Tribe Tampere fellowship report in Power BI: signups, onboarding rate and monthly trend, with personal details blurred"
+                width={1449}
+                height={839}
+                sizes="(min-width: 1152px) 820px, 100vw"
+                className="w-full rounded-2xl ring-1 ring-white/10"
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Image
+                  src="/images/tribe-community-dashboard.png"
+                  alt="Tribe Tampere community track report in Power BI, with personal details blurred"
+                  width={989}
+                  height={796}
+                  sizes="(min-width: 1152px) 400px, 100vw"
+                  className="w-full rounded-2xl ring-1 ring-white/10"
+                />
+                <Image
+                  src="/images/tribe-event-feedback-dashboard.png"
+                  alt="Tribe Tampere event feedback report in Power BI, with personal details blurred"
+                  width={861}
+                  height={838}
+                  sizes="(min-width: 1152px) 400px, 100vw"
+                  className="w-full rounded-2xl ring-1 ring-white/10"
+                />
+              </div>
+              <figcaption className="text-sm text-slate-400">
+                Power BI reports I built for Tribe Tampere. Names, photos and other identifying details are blurred.
+              </figcaption>
+            </figure>
+            <div className="flex max-w-3xl flex-col gap-5 text-lg leading-relaxed text-slate-300">
               <p>
                 In September 2026 I started <Link href="/work/vericlaim" className="text-white underline underline-offset-4">VeriClaim</Link>,
                 applying that same discipline to a problem I know from the inside. It brings everything above into one
