@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# jubril-website
 
-## Getting Started
+Personal website of Jubril Olalekan: healthcare data, revenue cycle and clinical coding.
+Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4. Every page is prerendered as static HTML.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| Name, email, links, CV path | `src/lib/site.ts` |
+| Projects (home + /work + case studies) | `src/lib/projects.ts` |
+| Career phases (home strip + /about) | `src/lib/journey.ts`, copy in `src/app/about/page.tsx` |
+| Articles | `content/insights/*.md` |
+| Images | `public/images/` |
+| Design tokens (VeriClaim palette) | `src/app/globals.css` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Publishing an article
 
-## Learn More
+1. Add `content/insights/<slug>.md` with frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `category` (one of the topics in `src/lib/insights.ts`), `tags`, `status`, and optionally `subtitle`, `cover`, `readingMinutes`.
+2. Set `status: review` while drafting. Review drafts show locally and on Vercel preview deployments, marked "not public", and are never indexed.
+3. Change it to `status: published` only once it's approved. Production shows `published` only.
+4. `draft` and `archived` never show anywhere.
 
-To learn more about Next.js, take a look at the following resources:
+## SEO
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Per-page titles, descriptions and canonical URLs; Person, WebSite, BlogPosting and BreadcrumbList JSON-LD;
+`/sitemap.xml`, `/robots.txt` (previews are noindex), `/rss.xml`, and a generated Open Graph image.
+Set `NEXT_PUBLIC_SITE_URL` once there's a custom domain; on Vercel it falls back to the production URL.
